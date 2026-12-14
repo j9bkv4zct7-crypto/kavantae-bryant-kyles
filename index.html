@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Websites, Discord Servers &amp; Tech Help | Kavantae Bryant-Kyles</title>
 <meta name="description" content="Mobile-friendly websites and custom Discord servers for small businesses and creators, plus patient, in-home tech help for seniors in the Savannah area. Simple pricing and a preview before you pay.">
@@ -24,6 +25,7 @@
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/chat.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,14 +39,21 @@
         <span class="brand-sub">Web, Discord &amp; Tech Help</span>
       </span>
     </a>
-    <nav class="main-nav" aria-label="Main">
+    <nav class="main-nav" id="site-menu" aria-label="Main">
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#process">How it works</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="vehicle-help.html">Vehicle Help</a></li>
+        <li><a href="creator-help.html">Creator Help</a></li>
+        <li class="nav-contact"><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+      <svg class="icon-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <a class="btn btn-primary btn-sm header-cta" href="#contact">Contact</a>
   </div>
 </header>
@@ -105,7 +114,7 @@
             <article class="plan">
               <h4 class="plan-name">Website Starter Kit</h4>
               <p class="plan-desc">Everything you need to get found and look professional online.</p>
-              <p class="price">$250</p>
+              <p class="price price-starting"><span class="price-from">Starting at</span>$250</p>
               <ul class="checks">
                 <li>One-page, <span class="nowrap">mobile-friendly</span> website</li>
                 <li>Print-ready flyer</li>
@@ -117,7 +126,7 @@
               <p class="plan-badge">Best value</p>
               <h4 class="plan-name">Full Launch</h4>
               <p class="plan-desc">Launch everywhere at once, online and in print.</p>
-              <p class="price">$400</p>
+              <p class="price price-starting"><span class="price-from">Starting at</span>$400</p>
               <ul class="checks">
                 <li>Everything in the <span class="nowrap">Starter Kit</span></li>
                 <li>Social media graphics</li>
@@ -134,7 +143,7 @@
             <article class="plan">
               <h4 class="plan-name">Discord Basic</h4>
               <p class="plan-desc">A clean, organized server that&rsquo;s ready for members.</p>
-              <p class="price">$150</p>
+              <p class="price price-starting"><span class="price-from">Starting at</span>$150</p>
               <ul class="checks">
                 <li>Channels set up</li>
                 <li>Categories that make sense</li>
@@ -145,7 +154,7 @@
             <article class="plan">
               <h4 class="plan-name">Discord Full</h4>
               <p class="plan-desc">A complete community, ready to welcome people and grow.</p>
-              <p class="price">$300</p>
+              <p class="price price-starting"><span class="price-from">Starting at</span>$300</p>
               <ul class="checks">
                 <li>Everything in <span class="nowrap">Discord Basic</span></li>
                 <li>Roles set up</li>
@@ -157,6 +166,8 @@
           </div>
         </div>
       </div>
+
+      <p class="pricing-note">Every project is priced around what you need. Ask the chat for a quick quote, or email me.</p>
 
       <article class="plan plan-wide" aria-labelledby="senior-title">
         <div class="plan-wide-intro">
@@ -174,6 +185,43 @@
             <li>Bluetooth speakers and device connections</li>
             <li>Setting up a new computer or phone</li>
             <li>Learning the apps and programs you want to use</li>
+          </ul>
+        </div>
+      </article>
+      <article class="plan plan-wide plan-vehicle" aria-labelledby="vehicle-title">
+        <div class="plan-wide-intro">
+          <h3 class="group-title" id="vehicle-title"><span class="group-icon group-icon-vehicle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M4 11h16v6H4z"/><path d="M7 17v2M17 17v2"/></svg></span>Vehicle Help</h3>
+          <p class="plan-desc">Your car making weird noises? Brakes sound like a death cart from hell? Or planning on buying a used car? Get a basic professional visual inspection from a real working mechanic, in person in the Savannah area or over video, and a straight answer in plain English.</p>
+          <p class="price price-text">From $20</p>
+          <div class="plan-vehicle-actions">
+            <a class="btn btn-primary" href="vehicle-help.html">See Vehicle Help<span class="sr-only"> page</span></a>
+          </div>
+        </div>
+        <div class="plan-wide-list">
+          <p class="list-label">Appointment based only &middot; I offer:</p>
+          <ul class="checks">
+            <li><span class="nowrap">In-person</span> inspections in the Savannah area</li>
+            <li>Pre-purchase used car inspections</li>
+            <li>Video consults: what to check and look for</li>
+          </ul>
+        </div>
+      </article>
+      <article class="plan plan-wide plan-creator" aria-labelledby="creator-title">
+        <div class="plan-wide-intro">
+          <h3 class="group-title" id="creator-title"><span class="group-icon group-icon-creator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l8 4V6l-8 4H3z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span>Creator Help</h3>
+          <p class="plan-desc">You make content and need ideas, or don&rsquo;t want to market it yourself besides making the videos? Or want a reliable assistant to help take some of the weight off? Get help with content ideas, promotion and posting, and AI-powered extras like thumbnails and graphics.</p>
+          <p class="price price-text">Custom packages</p>
+          <div class="plan-vehicle-actions">
+            <a class="btn btn-primary" href="creator-help.html">See Creator Help<span class="sr-only"> page</span></a>
+          </div>
+        </div>
+        <div class="plan-wide-list">
+          <p class="list-label">For content creators &middot; I can help with:</p>
+          <ul class="checks">
+            <li>Content ideas and planning</li>
+            <li>Promotion and posting</li>
+            <li>Creator assistant help</li>
+            <li>AI-powered extras</li>
           </ul>
         </div>
       </article>
@@ -214,7 +262,7 @@
       <div class="section-head">
         <p class="eyebrow">Work samples</p>
         <h2 id="work-title">See the quality for yourself</h2>
-        <p class="section-lead">Tap any image to see it full size.</p>
+        <p class="section-lead">Tap a sample image to see it full size, or open a demo site to explore it.</p>
       </div>
 
       <article class="work-item">
@@ -271,6 +319,52 @@
           </a>
         </div>
       </article>
+      <article class="work-item">
+        <div class="work-text">
+          <p class="tag tag-demo">Fictional demo</p>
+          <h3>Miss Dessa&rsquo;s Porch Plates</h3>
+          <p>A fictional Southern food truck site: a full menu with photos, a weekly route that highlights today&rsquo;s stop, catering packages and an inquiry form. Warm, <span class="nowrap">mobile-first</span> and easy to order from.</p>
+          <ul class="mini-list">
+            <li>Menu with photos</li>
+            <li>Weekly route with today&rsquo;s stop</li>
+            <li>Catering packages and inquiry form</li>
+          </ul>
+          <a class="demo-link" href="demos/miss-dessas-porch-plates/index.html">View the live demo<span class="sr-only">: Miss Dessa&rsquo;s Porch Plates</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="work-media media-demo">
+          <a class="shot shot-demo" href="demos/miss-dessas-porch-plates/index.html" aria-label="Open the Miss Dessa&rsquo;s Porch Plates demo site">
+            <span class="window">
+              <span class="window-bar"><i></i><i></i><i></i></span>
+              <img src="assets/img/demo-miss-dessas-porch-plates.webp" width="1440" height="900" loading="lazy" alt="Home page of the Miss Dessa&rsquo;s Porch Plates demo site, a yellow food truck under moss-draped oaks with the headline Real Southern cookin&rsquo;, straight from the window">
+            </span>
+          </a>
+        </div>
+      </article>
+      <article class="work-item work-item-reverse">
+        <div class="work-text">
+          <p class="tag tag-demo">Fictional demo</p>
+          <h3>Junia Alder Studio</h3>
+          <p>A fictional freelance artist portfolio: a gallery with a <span class="nowrap">full-screen</span> viewer, clear commission tiers and pricing, a simple process, and an inquiry form. Quiet, elegant and built to let the artwork lead.</p>
+          <ul class="mini-list">
+            <li>Gallery with a full-screen viewer</li>
+            <li>Commission tiers and pricing</li>
+            <li>Simple process and inquiry form</li>
+          </ul>
+          <a class="demo-link" href="demos/junia-alder-art/index.html">View the live demo<span class="sr-only">: Junia Alder Studio</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="work-media media-demo">
+          <a class="shot shot-demo" href="demos/junia-alder-art/index.html" aria-label="Open the Junia Alder Studio demo site">
+            <span class="window">
+              <span class="window-bar"><i></i><i></i><i></i></span>
+              <img src="assets/img/demo-junia-alder-studio.webp" width="1440" height="900" loading="lazy" alt="Home page of the Junia Alder Studio demo site, with the headline Quiet coastlines, painted slowly beside a gouache painting of a heron in a marsh">
+            </span>
+          </a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -311,7 +405,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <p>&copy; 2026 Kavantae Bryant-Kyles &middot; Websites, Discord servers &amp; senior tech help &middot; Savannah, GA</p>
-    <a href="#top">Back to top</a>
+    <p class="footer-links"><a href="vehicle-help.html">Vehicle Help</a><a href="creator-help.html">Creator Help</a><a href="#top">Back to top</a></p>
   </div>
 </footer>
 
@@ -326,5 +420,6 @@
 </dialog>
 
 <script src="js/main.js" defer></script>
+<script src="js/chat.js" defer></script>
 </body>
 </html>

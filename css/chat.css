@@ -1,0 +1,197 @@
+/* ==========================================================
+   Site helper chat widget (free, client-side, no tracking)
+   Reuses the site's CSS variables, with fallbacks so it also works alone.
+   ========================================================== */
+.kbc-root {
+  --kbc-ink: var(--ink, #0F1C2E);
+  --kbc-ink-2: var(--ink-2, #23324A);
+  --kbc-muted: var(--muted, #4B5567);
+  --kbc-bg: var(--bg, #F8F6F1);
+  --kbc-white: var(--white, #FFFFFF);
+  --kbc-line: var(--line, #E4DED3);
+  --kbc-brand: var(--brand, #1D4ED8);
+  --kbc-brand-dark: var(--brand-dark, #1740B0);
+  --kbc-brand-soft: var(--brand-soft, #EAF0FD);
+  --kbc-radius: var(--radius, 16px);
+  --kbc-radius-sm: var(--radius-sm, 10px);
+  --kbc-shadow: var(--shadow-lg, 0 6px 16px rgba(15, 28, 46, .10), 0 28px 60px rgba(15, 28, 46, .16));
+  --kbc-font: var(--sans, "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+  position: fixed; right: 0; bottom: 0; z-index: 60;
+  font-family: var(--kbc-font); font-size: 16px; line-height: 1.5; color: var(--kbc-ink);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+.kbc-root *, .kbc-root *::before, .kbc-root *::after { box-sizing: border-box; }
+.kbc-root :where(button, input) { font: inherit; color: inherit; }
+.kbc-root [hidden] { display: none !important; }
+.kbc-root :focus-visible { outline: 3px solid var(--kbc-brand); outline-offset: 2px; border-radius: 8px; }
+.kbc-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Make room so the launcher never sits on top of the footer's last line */
+.kbc-on .site-footer { padding-bottom: 76px; }
+
+/* ---------- Launcher ---------- */
+.kbc-launcher {
+  position: fixed; right: 20px; bottom: 20px;
+  right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 0 20px 0 16px;
+  background: var(--kbc-brand); color: #fff; border: 0; border-radius: 999px; cursor: pointer;
+  font-weight: 600; font-size: 1rem; line-height: 1;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, .28), 0 2px 6px rgba(15, 28, 46, .18);
+}
+.kbc-launcher:hover { background: var(--kbc-brand-dark); }
+.kbc-launcher:focus-visible { outline-color: var(--kbc-ink); outline-offset: 3px; border-radius: 999px; }
+.kbc-launcher svg, .kbc-close svg, .kbc-send svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kbc-launcher .kbc-ico-x { display: none; }
+.kbc-root.is-open .kbc-launcher .kbc-ico-chat { display: none; }
+.kbc-root.is-open .kbc-launcher .kbc-ico-x { display: block; }
+
+/* ---------- Panel ---------- */
+.kbc-panel {
+  position: fixed; right: 20px; bottom: 84px;
+  right: max(20px, env(safe-area-inset-right));
+  width: 390px; max-width: calc(100vw - 40px);
+  height: 590px; max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--kbc-bg); border: 1px solid var(--kbc-line); border-radius: var(--kbc-radius);
+  box-shadow: var(--kbc-shadow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kbc-panel { animation: kbc-pop .22s ease-out; }
+  .kbc-typing i { animation: kbc-bounce 1s infinite ease-in-out; }
+  .kbc-typing i:nth-child(2) { animation-delay: .15s; }
+  .kbc-typing i:nth-child(3) { animation-delay: .3s; }
+  .kbc-launcher, .kbc-chip, .kbc-send, .kbc-act { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+}
+@keyframes kbc-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes kbc-bounce { 0%, 80%, 100% { opacity: .35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.kbc-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; background: var(--kbc-ink); color: #fff; flex: none; }
+.kbc-mark { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 11px; background: rgba(255, 255, 255, .14); font-weight: 700; font-size: .9rem; letter-spacing: .02em; }
+.kbc-title { margin: 0; font-family: var(--kbc-font); font-size: 1rem; line-height: 1.25; font-weight: 600; letter-spacing: 0; color: #fff; }
+.kbc-title:focus { outline: none; }
+.kbc-sub { margin: 2px 0 0; font-size: .8125rem; line-height: 1.3; color: #C3CDDC; }
+.kbc-head-text { flex: 1; min-width: 0; }
+.kbc-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -4px 0; background: transparent; border: 0; border-radius: 10px; color: #fff; cursor: pointer; }
+.kbc-close:hover { background: rgba(255, 255, 255, .12); }
+.kbc-close:focus-visible { outline-color: #fff; }
+
+.kbc-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 10px; scroll-padding: 8px; }
+.kbc-msg { max-width: 92%; padding: 10px 14px; border-radius: 14px; font-size: .9688rem; line-height: 1.5; overflow-wrap: anywhere; }
+.kbc-msg p { margin: 0; }
+.kbc-msg p + p, .kbc-msg ul + p, .kbc-msg p + ul { margin-top: 8px; }
+.kbc-msg ul { margin: 0; padding: 0 0 0 1.1em; list-style: disc; }
+.kbc-msg li { margin: 2px 0; padding-left: 2px; }
+.kbc-msg li::marker { color: var(--kbc-brand); }
+.kbc-bot { align-self: flex-start; background: var(--kbc-white); border: 1px solid var(--kbc-line); border-bottom-left-radius: 4px; color: var(--kbc-ink); }
+.kbc-user { align-self: flex-end; background: var(--kbc-brand); color: #fff; border-bottom-right-radius: 4px; }
+.kbc-msg a.kbc-link { color: var(--kbc-brand); font-weight: 600; text-underline-offset: 2px; }
+
+.kbc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kbc-act {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px;
+  border-radius: 999px; border: 1.5px solid #B8C8F3; background: var(--kbc-white); color: var(--kbc-brand);
+  font-weight: 600; font-size: .9375rem; line-height: 1.2; text-decoration: none; text-align: center; cursor: pointer;
+}
+.kbc-act:hover { background: var(--kbc-brand-soft); border-color: var(--kbc-brand); }
+.kbc-act-primary { background: var(--kbc-brand); border-color: var(--kbc-brand); color: #fff; }
+.kbc-act-primary:hover { background: var(--kbc-brand-dark); border-color: var(--kbc-brand-dark); }
+.kbc-note { margin-top: 8px; font-size: .8125rem; line-height: 1.4; color: var(--kbc-muted); }
+.kbc-follow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kbc-follow .kbc-chip { min-height: 40px; }
+
+.kbc-typing { align-self: flex-start; display: flex; gap: 5px; padding: 14px 16px; background: var(--kbc-white); border: 1px solid var(--kbc-line); border-radius: 14px; border-bottom-left-radius: 4px; }
+.kbc-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--kbc-muted); opacity: .6; }
+
+/* Quick replies */
+.kbc-quick { flex: none; display: flex; gap: 8px; padding: 8px 14px 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.kbc-quick.kbc-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.kbc-quick .kbc-chip { flex: none; scroll-snap-align: start; }
+.kbc-chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; white-space: nowrap;
+  border-radius: 999px; border: 1.5px solid #B8C8F3; background: var(--kbc-brand-soft); color: var(--kbc-brand-dark);
+  font-weight: 600; font-size: .9063rem; line-height: 1.2; cursor: pointer;
+}
+.kbc-chip:hover { border-color: var(--kbc-brand); background: #DCE6FB; }
+.kbc-welcome-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kbc-welcome-chips .kbc-chip { min-height: 40px; }
+
+/* Input */
+.kbc-form { flex: none; display: flex; gap: 8px; padding: 10px 14px; background: var(--kbc-white); border-top: 1px solid var(--kbc-line); }
+.kbc-input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 14px; font-size: 1rem; background: var(--kbc-bg); border: 1.5px solid #CFC8BB; border-radius: 999px; }
+.kbc-input::placeholder { color: #6B7385; opacity: 1; }
+.kbc-input:focus-visible { outline: 3px solid var(--kbc-brand); outline-offset: 1px; border-color: var(--kbc-brand); border-radius: 999px; }
+.kbc-send { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--kbc-brand); color: #fff; cursor: pointer; }
+.kbc-send:hover { background: var(--kbc-brand-dark); }
+.kbc-send:focus-visible { border-radius: 50%; }
+.kbc-foot { flex: none; padding: 7px 14px 9px; background: var(--kbc-white); font-size: .75rem; line-height: 1.4; color: var(--kbc-muted); text-align: center; }
+.kbc-foot a { color: var(--kbc-brand-dark); font-weight: 600; }
+
+/* ---------- Phones: bottom sheet, small round launcher ---------- */
+@media (max-width: 600px) {
+  .kbc-launcher { right: 12px; bottom: 12px; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: 52px; padding: 0; justify-content: center; }
+  .kbc-launcher .kbc-launcher-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .kbc-root.is-open .kbc-launcher { display: none; }
+  .kbc-panel {
+    left: 8px; right: 8px; width: auto; max-width: none;
+    bottom: 8px; bottom: max(8px, env(safe-area-inset-bottom));
+    height: 600px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px);
+  }
+  .kbc-msg { max-width: 94%; }
+}
+@media (max-width: 600px) and (max-height: 520px) { .kbc-foot { display: none; } }
+@media print { .kbc-root { display: none !important; } }
+@media (forced-colors: active) {
+  .kbc-launcher, .kbc-send, .kbc-act-primary, .kbc-user { border: 2px solid ButtonText; }
+}
+
+/* ---------- Quote builder + send form cards ---------- */
+.kbc-msg.kbc-wide { max-width: 100%; width: 100%; }
+.kbc-card { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.kbc-card-title { font-weight: 700; font-size: 1.0625rem; line-height: 1.3; color: var(--kbc-ink); margin: 0; }
+.kbc-card-title:focus { outline: none; }
+.kbc-msg p.kbc-card-title + p, .kbc-card p { margin-top: 0; }
+.kbc-set { margin: 0; padding: 10px 12px 6px; border: 1.5px solid var(--kbc-line); border-radius: var(--kbc-radius-sm); min-width: 0; background: var(--kbc-bg); }
+.kbc-set legend { padding: 0 6px; font-weight: 600; font-size: .875rem; color: var(--kbc-ink-2); }
+.kbc-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; cursor: pointer; font-size: .9375rem; line-height: 1.35; }
+.kbc-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--kbc-brand); cursor: pointer; }
+.kbc-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kbc-field-label { font-weight: 600; font-size: .875rem; line-height: 1.3; color: var(--kbc-ink-2); }
+.kbc-select, .kbc-text, .kbc-textarea {
+  width: 100%; min-height: 46px; padding: 9px 12px; font-size: 1rem; line-height: 1.35;
+  background: var(--kbc-white); color: var(--kbc-ink); border: 1.5px solid #CFC8BB; border-radius: var(--kbc-radius-sm);
+}
+.kbc-textarea { resize: vertical; min-height: 76px; font-family: inherit; }
+.kbc-select:focus-visible, .kbc-text:focus-visible, .kbc-textarea:focus-visible { outline: 3px solid var(--kbc-brand); outline-offset: 1px; border-color: var(--kbc-brand); border-radius: var(--kbc-radius-sm); }
+.kbc-root [aria-invalid="true"] { border-color: #B42318; }
+.kbc-hint { margin: 0; font-size: .8125rem; line-height: 1.4; color: var(--kbc-muted); }
+.kbc-error { margin: 0; font-size: .875rem; line-height: 1.4; font-weight: 600; color: #B42318; }
+.kbc-error:empty { display: none; }
+.kbc-block { width: 100%; }
+.kbc-trap { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.kbc-summary { border: 1.5px solid var(--kbc-line); border-radius: var(--kbc-radius-sm); background: var(--kbc-bg); padding: 4px 12px; }
+.kbc-summary summary { min-height: 40px; display: flex; align-items: center; font-weight: 600; font-size: .875rem; cursor: pointer; color: var(--kbc-brand-dark); }
+.kbc-summary pre { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .8125rem; line-height: 1.45; color: var(--kbc-ink-2); }
+.kbc-total { font-size: 1.0625rem; }
+.kbc-done { padding: 4px 0; }
+.kbc-done:focus { outline: none; }
+.kbc-msg p.kbc-total { margin-top: 10px; }
+.kbc-card .kbc-actions { margin-top: 0; }
+
+.kbc-msg p + form.kbc-card { margin-top: 12px; }
+
+/* ---------- Design example attachments ---------- */
+.kbc-file { width: 100%; min-height: 46px; padding: 6px; font-size: .9375rem; background: var(--kbc-white); color: var(--kbc-ink); border: 1.5px solid #CFC8BB; border-radius: var(--kbc-radius-sm); }
+.kbc-file::file-selector-button {
+  min-height: 36px; margin-right: 10px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid #B8C8F3;
+  background: var(--kbc-brand-soft); color: var(--kbc-brand-dark); font: inherit; font-weight: 600; cursor: pointer;
+}
+.kbc-file:focus-visible { outline: 3px solid var(--kbc-brand); outline-offset: 1px; }
+.kbc-chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.kbc-chips[hidden] { display: none; }
+.kbc-filechip { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 12px; background: var(--kbc-brand-soft); border: 1px solid #B8C8F3; border-radius: 12px; font-size: .875rem; }
+.kbc-filechip-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; color: var(--kbc-ink); }
+.kbc-filechip-size { flex: none; color: var(--kbc-muted); font-size: .8125rem; }
+.kbc-filechip-x { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--kbc-brand-dark); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.kbc-filechip-x:hover { background: #DCE6FB; }
+.kbc-files .kbc-error { margin-top: 2px; }
